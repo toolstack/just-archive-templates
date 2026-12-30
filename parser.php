@@ -1,6 +1,6 @@
 <?php
 
-class Archivist_Parser
+class Just_Archive_Templates_Parser
 {
     public $post;
     public $template;
@@ -71,7 +71,7 @@ class Archivist_Parser
             $this->template
         );
 
-        $this->template = apply_filters('archivist_template_render', $this->template, $this->post);
+        $this->template = apply_filters('just_archive_templates_template_render', $this->template, $this->post);
 
         return do_shortcode($this->template);
     }
@@ -117,7 +117,7 @@ class Archivist_Parser
         $thumb = get_the_post_thumbnail($this->post->ID, [$matches[1], $matches[2]]);
 
         if (!$thumb) {
-            $default_thumb = archivist::$settings['default_thumb'];
+            $default_thumb = JustArchiveTemplates::$settings['default_thumb'];
             if ($default_thumb) {
                 $thumb = "<img src=\"{$default_thumb}\" alt=\"Archive Thumb\" width=\""
                        .$matches[1]

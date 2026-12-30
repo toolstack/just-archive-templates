@@ -1,6 +1,6 @@
 (function($) {
     "use strict";
-     
+
     function updateURLParameter(url, param, paramVal) {
         var TheAnchor = null;
         var newAdditionalURL = "";
@@ -9,7 +9,7 @@
         var additionalURL = tempArray[1];
         var temp = "";
 
-        if (additionalURL) 
+        if (additionalURL)
         {
             var tmpAnchor = additionalURL.split("#");
             var TheParams = tmpAnchor[0];
@@ -26,7 +26,7 @@
                     newAdditionalURL += temp + tempArray[i];
                     temp = "&";
                 }
-            }        
+            }
         }
         else
         {
@@ -49,30 +49,30 @@
         e.preventDefault();
 
         var page = $(this).data('page');
-        var old_wrapper = $(".archivist_wrapper");
+        var old_wrapper = $(".just_archive_templates_wrapper");
 
-        old_wrapper.addClass('archivist-loading');
+        old_wrapper.addClass('just-archive-templates-loading');
 
         $.get(
-            archivist.ajaxurl,
+            just_archive_templates.ajaxurl,
             {
-                action: 'archivist_paginate',
-                archivist_page: page,
-                shortcode_attributes: archivist_shortcode_attributes
+                action: 'just_archive_templates_paginate',
+                just_archive_templates_page: page,
+                shortcode_attributes: just_archive_templates_shortcode_attributes
             },
             function (response) {
-                var new_wrapper = $(response).find('.archivist_wrapper');
+                var new_wrapper = $(response).find('.just_archive_templates_wrapper');
 
                 $(new_wrapper).replaceAll(old_wrapper);
 
                 // update URL
                 if (window.history && window.history.replaceState) {
-                    window.history.replaceState({} , '', updateURLParameter(window.location.href, 'archivist_page', page));
+                    window.history.replaceState({} , '', updateURLParameter(window.location.href, 'just_archive_templatest_page', page));
                 }
             }
         )
     }
 
-    $(document).on('click', '.archivist_wrapper .archivist-pagination-item a', handle_pagination_click);
- 
+    $(document).on('click', '.just_archive_templates_wrapper .just-archive-templates-pagination-item a', handle_pagination_click);
+
 })(jQuery);
