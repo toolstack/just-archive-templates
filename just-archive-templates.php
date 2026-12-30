@@ -39,7 +39,7 @@ THE SOFTWARE.
 define('JUST_ARCHIVE_TEMPLATES_VERSION', '20');
 
 // constants with default values
-define('PA_CSS_DEFAULT', '
+define('JUST_ARCHIVE_TEMPLATES_CSS_DEFAULT', '
 .just_archive_templates_wrapper .permalink {
 	font-weight: bold;
 }
@@ -52,7 +52,7 @@ define('PA_CSS_DEFAULT', '
 	padding: 5px
 }');
 
-define('PA_TEMPLATE_DEFAULT', '
+define('JUST_ARCHIVE_TEMPLATES_TEMPLATE_DEFAULT', '
 <tr>
 	<td>%POST_THUMBNAIL|50x50%</td>
 	<td>
@@ -62,7 +62,7 @@ define('PA_TEMPLATE_DEFAULT', '
 	</td>
 </tr>');
 
-define('PA_TEMPLATE_BEFORE_DEFAULT', '
+define('JUST_ARCHIVE_TEMPLATES_TEMPLATE_BEFORE_DEFAULT', '
 <table>
 	<thead>
 		<tr>
@@ -72,11 +72,11 @@ define('PA_TEMPLATE_BEFORE_DEFAULT', '
 	</thead>
 	<tbody>
 ');
-define('PA_TEMPLATE_AFTER_DEFAULT', '
+define('JUST_ARCHIVE_TEMPLATES_TEMPLATE_AFTER_DEFAULT', '
 	</tbody>
 </table>
 ');
-define('PA_THUMB_DEFAULT', '');
+define('JUST_ARCHIVE_TEMPLATES_THUMB_DEFAULT', '');
 
 if (!class_exists('JustArchiveTemplates')) {
     if (function_exists('add_action') && function_exists('register_activation_hook')) {
@@ -162,11 +162,11 @@ if (!class_exists('JustArchiveTemplates')) {
                 // TODO: refactor model just_archive_templates_settings::new_with_defaults
                 $settings[$default_name] = [
                     'name' => $default_name,
-                    'css' => PA_CSS_DEFAULT,
-                    'default_thumb' => PA_THUMB_DEFAULT,
-                    'template' => PA_TEMPLATE_DEFAULT,
-                    'template_after' => PA_TEMPLATE_AFTER_DEFAULT,
-                    'template_before' => PA_TEMPLATE_BEFORE_DEFAULT,
+                    'css' => JUST_ARCHIVE_TEMPLATES_CSS_DEFAULT,
+                    'default_thumb' => JUST_ARCHIVE_TEMPLATES_THUMB_DEFAULT,
+                    'template' => JUST_ARCHIVE_TEMPLATES_TEMPLATE_DEFAULT,
+                    'template_after' => JUST_ARCHIVE_TEMPLATES_TEMPLATE_AFTER_DEFAULT,
+                    'template_before' => JUST_ARCHIVE_TEMPLATES_TEMPLATE_BEFORE_DEFAULT,
                 ];
                 update_option('just_archive_templates', $settings);
             }
@@ -511,11 +511,11 @@ if (!class_exists('JustArchiveTemplates')) {
                 } else {
                     $settings[$_POST['just_archive_templates_new_template_name']] = [
                         'name' => $_POST['just_archive_templates_new_template_name'], // FIXME: do I have to sanitize this or does WP take care?
-                        'css' => PA_CSS_DEFAULT,
-                        'default_thumb' => PA_THUMB_DEFAULT,
-                        'template' => PA_TEMPLATE_DEFAULT,
-                        'template_after' => PA_TEMPLATE_AFTER_DEFAULT,
-                        'template_before' => PA_TEMPLATE_BEFORE_DEFAULT,
+                        'css' => JUST_ARCHIVE_TEMPLATES_CSS_DEFAULT,
+                        'default_thumb' => JUST_ARCHIVE_TEMPLATES_THUMB_DEFAULT,
+                        'template' => JUST_ARCHIVE_TEMPLATES_TEMPLATE_DEFAULT,
+                        'template_after' => JUST_ARCHIVE_TEMPLATES_TEMPLATE_AFTER_DEFAULT,
+                        'template_before' => JUST_ARCHIVE_TEMPLATES_TEMPLATE_BEFORE_DEFAULT,
                     ];
 
                     update_option('just_archive_templates', $settings);
