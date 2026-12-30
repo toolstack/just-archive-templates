@@ -8,7 +8,7 @@ Plugin URI: https://github.com/toolstack/just-archive-templates
 Description: WordPress plugin to display an archive by category, tag or custom query.
 Version: 1.7.7
 Author: GregRoss
-Author URI: greg@toolstack.com
+Author URI: https://toolstack.com
 License: MIT
 
 Copyright (c) 2017 by Eric Teubert
@@ -770,7 +770,7 @@ if (!class_exists('JustArchiveTemplates')) {
 								  	<pre>%POST_THUMBNAIL|...x...%</pre><br/><?php echo __('The post thumbnail with certain dimensions. Example: <pre>%POST_THUMBNAIL|75x75%</pre>', 'just-archive-templates'); ?> <br/><br/>
 								  	<pre>%COMMENTS%</pre><br/><?php echo __('The post comment count.', 'just-archive-templates'); ?> <br/><br/>
 								  	<pre>%ACF|field_name%</pre><br/><?php echo sprintf(
-                __('Display %s field. Uses the %s function.', 'just-archive-templates'),
+                __('Display %$1s field. Uses the %$2s function.', 'just-archive-templates'),
                 '<a href="https://www.advancedcustomfields.com" target="_blank">ACF</a>',
                 '<a href="https://www.advancedcustomfields.com/resources/get_field/" target="_blank"><pre>get_field()</pre></a>'
             ); ?> <br/>
@@ -1031,7 +1031,7 @@ if (!class_exists('JustArchiveTemplates')) {
 									</table>
 
 									<p class="submit">
-										<input type="submit" class="button-primary" value="<?php _e('Save Changes'); ?>" style="float:right" />
+										<input type="submit" class="button-primary" value="<?php _e('Save Changes', 'just-archive-templates'); ?>" style="float:right" />
 										<input type="submit" class="button-secondary" style="color:#BC0B0B; margin-right:20px; float: right" name="delete" value="<?php _e('delete permanently', 'just-archive-templates'); ?>">
 									</p>
 

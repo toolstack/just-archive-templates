@@ -1,9 +1,10 @@
 === Just Archive Templates ===
 Contributors: GregRoss, eteubert
-Tags: archive, loop, shortcode, category, tag, custom, query, template, html, customizable
+Tags: archive, shortcode, category, tags, template
 Requires at least: 3.0
 Tested up to: 7.2
 Stable tag: 1.7.7
+License: MIT
 
 WordPress plugin to display an archive by category, tag or custom query. Customizable via HTML templates.
 
