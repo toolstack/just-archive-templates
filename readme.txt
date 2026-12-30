@@ -1,12 +1,11 @@
-=== Archivist - Custom Archive Templates ===
-Contributors: eteubert
-Donate link: http://flattr.com/thing/396382/WordPress-Plugin-Archivist-Custom-Archive-Templates
+=== Just Archive Templates ===
+Contributors: GregRoss, eteubert
 Tags: archive, loop, shortcode, category, tag, custom, query, template, html, customizable
 Requires at least: 3.0
-Tested up to: 6.1.1
+Tested up to: 7.2
 Stable tag: 1.7.7
 
-Shortcode Plugin to display an archive by category, tag or custom query. Customizable via HTML templates.
+WordPress plugin to display an archive by category, tag or custom query. Customizable via HTML templates.
 
 == Description ==
 
@@ -15,8 +14,8 @@ Shortcode Plugin to display an archive by category, tag or custom query. Customi
 The plugin assumes your articles are well categorized.
 To display the archive, use the shortcode anywhere in a page or article.
 
-	[archivist category="kitten"]
-	[archivist tag="kitten"]
+	[ArchiveTemplate category="kitten"]
+	[ArchiveTemplate tag="kitten"]
 
 Replace "kitten" with your category/tag. Watch out, we need the slug here.
 That's the name without capital letters and spaces.
@@ -24,7 +23,7 @@ That's the name without capital letters and spaces.
 = Placeholders =
 
 You can specify a custom template to display the archive elements.
-Go to `Settings > Archivist` for plugin preferences.
+Go to `Settings > Just Archive Templates` for plugin preferences.
 Use HTML and any of the following template placeholders.
 
 - `%TITLE%` - The post title.
@@ -45,7 +44,7 @@ Use HTML and any of the following template placeholders.
 
 You can add your own placeholders:
 
-    add_filter( 'archivist_template_render', function( $template, $post ) {
+    add_filter( 'just_archive_templates_render', function( $template, $post ) {
         // modify $template
         return $template;
     }, 10, 2 );
@@ -54,11 +53,11 @@ You can add your own placeholders:
 
 If you have many entries, you may prefer to paginate. The archivist comes with asynchronous pagination built-in. Use the `pagination` parameter in the shortcode to activate it. Its value is the amount of items you want to display per page.
 
-    [archivist category="kitten" pagination="10"]
+    [ArchiveTemplate category="kitten" pagination="10"]
 
 Pagination controls are displayed both on top and at the bottom of the archive. You can customize this by setting `controls` to `top` or `bottom`.
 
-    [archivist category="kitten" pagination="10" controls="top"]
+    [ArchiveTemplate category="kitten" pagination="10" controls="top"]
 
 = Filter by Query =
 
@@ -67,11 +66,11 @@ WordPress uses a certain query syntax to define the so called loop which is used
 You can find the complete documentation at http://codex.wordpress.org/Class_Reference/WP_Query
 and you can take advantage of every single parameter or combination of parameters listed there. Some examples:
 
-	[archivist query="year=1984&author_name=gorwell"]
+	[ArchiveTemplate query="year=1984&author_name=gorwell"]
 
 Lists all entries from the year `1984` by the author with `user_nicename` `gorwell`.
 
-	[archivist query="tag=straw+mask&post_status=private&orderby=comment_count&order=DESC"]
+	[ArchiveTemplate query="tag=straw+mask&post_status=private&orderby=comment_count&order=DESC"]
 
 Lists all entries marked with post status `private` which are tagged with both `straw` and `mask`, ordered by the amount of comments in a descending order.
 
@@ -81,16 +80,16 @@ When you install the plugin, there is just one templated called "default".
 If you don't specify a specific template in the shortcode, this one will be used.
 Therefore the following two shortcodes yield identical results.
 
-	[archivist category="kitten"]
-	[archivist category="kitten" template="default"]
+	[ArchiveTemplate category="kitten"]
+	[ArchiveTemplate category="kitten" template="default"]
 
 You can add as many templates as you like. Think twice before deleting one. If it's still in use, the archive can't be displayed.
 
 == Installation ==
 
-1. Upload the `archivist` directory to the `/wp-content/plugins/` directory
-1. Activate the plugin through the 'Plugins' menu in WordPress
-1. Place `[archivist category="kitten"]` in your archive post or page
+1. Install the plugin through the WordPress Plugins screen.
+1. Activate the plugin through the Plugins screen in WordPress.
+1. Place `[ArchiveTemplate]` shortcode in your archive post or page
 
 == Screenshots ==
 
@@ -98,6 +97,11 @@ You can add as many templates as you like. Think twice before deleting one. If i
 2. Example Archive
 
 == Changelog ==
+
+= 2.0.0 =
+
+* Forked from "Archivist - Custom Archive Templates" after closure on wp.org due to security issues
+* Various fixes and upgrades
 
 = 1.7.7 =
 
@@ -209,4 +213,4 @@ This update is sponsored by [Light Aware](http://lightaware.org/).
 == Upgrade Notice ==
 
 = 0.9 to 1.0 =
-* change your shortcodes to [archivist ...]
+* change your shortcodes to [ArchiveTemplate ...]
