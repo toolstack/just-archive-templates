@@ -10,3 +10,4 @@ wprelease.yml
 .scrutinizer.yml
 plugin.code-workspace
 phpcs.xml
+package-lock.json
