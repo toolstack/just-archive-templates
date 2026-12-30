@@ -745,7 +745,7 @@ if (!class_exists('JustArchiveTemplates')) {
 							</p>
 							<p>
 								<input type="text" name="example3" class="large-text" value='[ArchiveTemplate<?php echo esc_attr($template_part); ?>query="year=1984"]'>
-								<?php echo __(wp_sprintf('Display all posts published in year 1984. See %1s for all options.', '<a href="http://codex.wordpress.org/Class_Reference/WP_Query">WordPress Codex</a>'), 'just-archive-templates'); ?>
+								<?php echo __(wp_sprintf('Display all posts published in year 1984. See %1s for all options.', '<a href="http://codex.wordpress.org/Class_Reference/WP_Query" target="_blank">WordPress Codex</a>'), 'just-archive-templates'); ?>
 							</p>
 						</div>
 					</div>
