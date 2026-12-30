@@ -450,7 +450,10 @@ if (!class_exists('JustArchiveTemplates')) {
                 update_option('just_archive_templates_default_template_name', $_POST['choose_template_name']);
                 ?>
 					<div class="updated">
-						<p><?php echo wp_sprintf(__('Template "%1s" is now your default. All [ArchiveTemplate ...] shortcodes without a template option will use this to display the archive.', 'just-archive-templates'), $_POST['choose_template_name']); ?>
+						<p><?php
+                        // Translators: 1: template name
+                        echo wp_sprintf(__('Template "%1s" is now your default. All [ArchiveTemplate ...] shortcodes without a template option will use this to display the archive.', 'just-archive-templates'), $_POST['choose_template_name']);
+                        ?>
 						</p>
 					</div>
 				<?php
@@ -473,7 +476,9 @@ if (!class_exists('JustArchiveTemplates')) {
                 ?>
 					<div class="updated">
 						<p>
-							<?php echo wp_sprintf(__('Template "%1s" deleted.', 'just-archive-templates'), $current_template); ?>
+							<?php
+                            // Translators: 1: name of the template.
+                            echo wp_sprintf(__('Template "%1s" deleted.', 'just-archive-templates'), $current_template); ?>
 						</p>
 					</div>
 				<?php
@@ -534,7 +539,9 @@ if (!class_exists('JustArchiveTemplates')) {
                     ?>
 						<div class="updated">
 							<p>
-								<?php echo wp_sprintf(__('Template "%1s" created.', 'just-archive-templates'), $_POST['just_archive_templates_new_template_name']); ?>
+								<?php
+                                // Translators: 1: name of the template.
+                                echo wp_sprintf(__('Template "%1s" created.', 'just-archive-templates'), $_POST['just_archive_templates_new_template_name']); ?>
 							</p>
 						</div>
 					<?php
@@ -543,7 +550,9 @@ if (!class_exists('JustArchiveTemplates')) {
                     ?>
 						<div class="error">
 							<p>
-								<?php echo wp_sprintf(__('Template "%1s" already exists.', 'just-archive-templates'), $_POST['just_archive_templates_new_template_name']); ?>
+								<?php
+                                // Translators: 1: name of the template.
+                                echo wp_sprintf(__('Template "%1s" already exists.', 'just-archive-templates'), $_POST['just_archive_templates_new_template_name']); ?>
 							</p>
 						</div>
 					<?php
@@ -662,7 +671,8 @@ if (!class_exists('JustArchiveTemplates')) {
             JustArchiveTemplates::$settings = $settings;
 
             if (!$settings) {
-                return '<div>'.wp_sprintf(__('Just Archive Templates Error: Unknown template "%1s"', 'just-archive-templates'), esc_attr($template)).'</div>';
+               // Translators: 1: name of the template.
+               return '<div>' . wp_sprintf(__('Just Archive Templates Error: Unknown template "%1s"', 'just-archive-templates'), esc_attr($template)).'</div>';
             }
 
             if ($this->pagination) {
@@ -745,7 +755,9 @@ if (!class_exists('JustArchiveTemplates')) {
 							</p>
 							<p>
 								<input type="text" name="example3" class="large-text" value='[ArchiveTemplate<?php echo esc_attr($template_part); ?>query="year=1984"]'>
-								<?php echo __(wp_sprintf('Display all posts published in year 1984. See %1s for all options.', '<a href="http://codex.wordpress.org/Class_Reference/WP_Query" target="_blank">WordPress Codex</a>'), 'just-archive-templates'); ?>
+								<?php
+                                // Translators: 1: the opening a tag 2: the closing a tag.
+                                echo wp_sprintf(__('Display all posts published in year 1984. See %1$sWordPress Codex%2$s for all options.', 'just-archive-templates'), '<a href="https://codex.wordpress.org/Class_Reference/WP_Query" target="_blank">', '</a>'); ?>
 							</p>
 						</div>
 					</div>
@@ -769,8 +781,9 @@ if (!class_exists('JustArchiveTemplates')) {
 								  	<pre>%DATE|...%</pre><br/><?php echo __('The post date with custom format. Example: <pre>%DATE|Y/m/d%</pre>', 'just-archive-templates'); ?> <br/><br/>
 								  	<pre>%POST_THUMBNAIL|...x...%</pre><br/><?php echo __('The post thumbnail with certain dimensions. Example: <pre>%POST_THUMBNAIL|75x75%</pre>', 'just-archive-templates'); ?> <br/><br/>
 								  	<pre>%COMMENTS%</pre><br/><?php echo __('The post comment count.', 'just-archive-templates'); ?> <br/><br/>
-								  	<pre>%ACF|field_name%</pre><br/><?php echo sprintf(
-                __('Display %$1s field. Uses the %$2s function.', 'just-archive-templates'),
+								  	<pre>%ACF|field_name%</pre><br/><?php
+                                    // Translators: 1: a link to advancedcustomfields.com 2: a link to the get_field docs on advancedcustomfields.com
+                                    echo sprintf(__('Display %1$s field. Uses the %2$s function.', 'just-archive-templates'),
                 '<a href="https://www.advancedcustomfields.com" target="_blank">ACF</a>',
                 '<a href="https://www.advancedcustomfields.com/resources/get_field/" target="_blank"><pre>get_field()</pre></a>'
             ); ?> <br/>
@@ -919,7 +932,9 @@ if (!class_exists('JustArchiveTemplates')) {
 
 						<div id="settings" class="postbox">
 							<h3>
-								<span><?php echo wp_sprintf(__('Settings for "%1s" Template', 'just-archive-templates'), $name); ?></span>
+								<span><?php
+                                // Translators: 1: the template name
+                                echo wp_sprintf(__('Settings for "%1s" Template', 'just-archive-templates'), $name); ?></span>
 							</h3>
 							<div class="inside">
 
