@@ -920,23 +920,33 @@ if (!class_exists('JustArchiveTemplates')) {
 						<div id="settings" class="postbox">
 							<h3>
 								<span><?php echo wp_sprintf(__('Settings for "%1s" Template', 'just-archive-templates'), $name); ?></span>
-								<span style="float: right; font-weight: bold">
-									<?php if ($name == self::get_default_template_name()) { ?>
-										<?php _e('Default Template', 'just-archive-templates'); ?>
-									<?php } else { ?>
-										<form action="<?php echo admin_url('options-general.php?page=just_archive_templates_options_handle'); ?>" method="post">
-                                            <?php wp_nonce_field('make_default', '_just_archive_templates_nonce'); ?>
-											<input type="hidden" name="choose_template_name" value="<?php echo esc_attr($name); ?>">
-											<input type="hidden" name="tab" value="edit">
-											<input type="hidden" name="action" value="change_default">
-											<input type="submit" class="button-secondary" name="change_default" value="<?php _e('Set to Default', 'just-archive-templates'); ?>" style="position:relative; bottom:3px">
-
-										</form>
-									<?php } ?>
-								</span>
 							</h3>
 							<div class="inside">
-								<form action="<?php echo admin_url('options-general.php?page=just_archive_templates_options_handle'); ?>" method="post">
+
+								<table class="form-table">
+									<tbody>
+										<tr valign="top">
+											<th scope="row">
+												<h4><?php echo __('Template', 'just-archive-templates'); ?></h4>
+											</th>
+                                            <td style="valign: center;text-align: left;">
+                                                <?php if ($name == self::get_default_template_name()) { ?>
+                                                    <?php _e('Default Template', 'just-archive-templates'); ?>
+                                                <?php } else { ?>
+                                                    <form action="<?php echo admin_url('options-general.php?page=just_archive_templates_options_handle'); ?>" method="post">
+                                                        <?php wp_nonce_field('make_default', '_just_archive_templates_nonce'); ?>
+                                                        <input type="hidden" name="choose_template_name" value="<?php echo esc_attr($name); ?>">
+                                                        <input type="hidden" name="tab" value="edit">
+                                                        <input type="hidden" name="action" value="change_default">
+                                                        <input type="submit" class="button-secondary" name="change_default" value="<?php _e('Set to Default', 'just-archive-templates'); ?>" style="position:relative; bottom:3px">
+
+                                                    </form>
+                                                <?php } ?>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+
+                                    <form action="<?php echo admin_url('options-general.php?page=just_archive_templates_options_handle'); ?>" method="post">
 									<?php wp_nonce_field('edit', '_just_archive_templates_nonce'); ?>
 									<input type="hidden" name="choose_template_name" value="<?php echo esc_attr($name); ?>">
 									<input type="hidden" name="tab" value="edit">
@@ -945,11 +955,6 @@ if (!class_exists('JustArchiveTemplates')) {
 
 									<table class="form-table">
 										<tbody>
-											<tr valign="top">
-												<th scope="row" colspan="2">
-													<h4><?php echo __('Template', 'just-archive-templates'); ?></h4>
-												</th>
-											</tr>
 											<tr>
 												<th scope="row">
 													<?php echo __('Before', 'just-archive-templates'); ?>
