@@ -1,7 +1,8 @@
 === Just Archive Templates ===
 Contributors: GregRoss, eteubert
 Tags: archive, shortcode, category, tags, template
-Requires at least: 3.0
+Requires at least: 7.0
+Requires PHP: 7.2
 Tested up to: 7.2
 Stable tag: 1.7.7
 License: MIT
