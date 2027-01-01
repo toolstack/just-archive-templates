@@ -6,11 +6,6 @@
     width:99%;
 }
 
-.postbox h3 {
-    background-color: lightskyblue;
-    color: white;
-}
-
 .postbox table tbody tr td {
     vertical-align: middle;
     text-align: left;
