@@ -363,10 +363,6 @@ HTML;
 
         private function settings_page_change_default_action()
         {
-            if (!wp_verify_nonce($_REQUEST['_just_archive_templates_nonce'], 'make_default')) {
-                return;
-            }
-
             update_option('just_archive_templates_default_template_name', $_POST['choose_template_name']);
             ?>
                 <div class="updated">
@@ -379,12 +375,8 @@ HTML;
             <?php
         }
 
-        private function settings_page_change_delete_action( $settings, $current_template )
+        private function settings_page_delete_action( $settings, $current_template )
         {
-            if (!wp_verify_nonce($_REQUEST['_just_archive_templates_nonce'], 'edit')) {
-                return $settings;
-            }
-
             if( array_key_exists( $current_template, $settings ) )
             {
                 unset($settings[$current_template]);
@@ -410,12 +402,8 @@ HTML;
             return $settings;
         }
 
-        private function settings_page_change_edit_action( $settings )
+        private function settings_page_edit_action( $settings )
         {
-            if (!wp_verify_nonce($_REQUEST['_just_archive_templates_nonce'], 'edit')) {
-                return $settings;
-            }
-
             foreach ($_POST['just_archive_templates'] as $key => $value) {
                 $template_name = $key;
                 // update name
@@ -435,12 +423,8 @@ HTML;
             return $settings;
         }
 
-        private function settings_page_change_create_action( $settings )
+        private function settings_page_create_action( $settings )
         {
-            if (!wp_verify_nonce($_REQUEST['_just_archive_templates_nonce'], 'create')) {
-                return $settings;
-            }
-
             if (array_key_exists($_POST['just_archive_templates_new_template_name'], $settings)) {
                 $success = false;
             } else {
@@ -498,20 +482,20 @@ HTML;
             $settings = $this->get_template_options();
 
             // CHANGE DEFAULT action
-            if (array_key_exists('change_default', $_POST) && strlen($_POST['choose_template_name']) > 0) {
+            if (array_key_exists('change_default', $_POST) && strlen($_POST['choose_template_name'] && wp_verify_nonce($_REQUEST['_just_archive_templates_nonce'], 'make_default')) > 0) {
                 $this->settings_page_change_default_action();
             }
             // DELETE action
-            elseif (array_key_exists('delete', $_POST) && strlen($_POST['delete']) > 0) {
-                $settings = $this->settings_page_change_delete_action( $settings, $current_template );
+            elseif (array_key_exists('delete', $_POST) && strlen($_POST['delete']) > 0 && wp_verify_nonce($_REQUEST['_just_archive_templates_nonce'], 'edit')) {
+                $settings = $this->settings_page_delete_action( $settings, $current_template );
             }
             // EDIT action
-            elseif (array_key_exists('action', $_POST) && $_POST['action'] == 'edit') {
-                $settings = $this->settings_page_change_edit_action( $settings );
+            elseif (array_key_exists('action', $_POST) && $_POST['action'] == 'edit' && wp_verify_nonce($_REQUEST['_just_archive_templates_nonce'], 'edit')) {
+                $settings = $this->settings_page_edit_action( $settings );
             }
             // CREATE action
-            elseif (array_key_exists('just_archive_templates_new_template_name', $_POST)) {
-                 $settings = $this->settings_page_change_create_action( $settings );
+            elseif (array_key_exists('just_archive_templates_new_template_name', $_POST) && wp_verify_nonce($_REQUEST['_just_archive_templates_nonce'], 'create')) {
+                 $settings = $this->settings_page_create_action( $settings );
             }
 
             // disable "edit" tab if there is nothing to show
