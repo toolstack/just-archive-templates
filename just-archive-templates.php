@@ -107,7 +107,7 @@ if (!class_exists('JustArchiveTemplates')) {
             add_action('wp_enqueue_scripts', function () {
                 wp_register_script('just-archive-templates-pagination', plugins_url('js/just-archive-templates.js', __FILE__), ['jquery']);
 
-                wp_localize_script('just-archive-templates-pagination', 'just-archive-templates', [
+                wp_localize_script('just-archive-templates-pagination', 'just_archive_templates', [
                     'ajaxurl' => admin_url('admin-ajax.php'),
                 ]);
             });
