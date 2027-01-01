@@ -792,10 +792,12 @@ HTML;
 
             // does it still exist? might be deleted
             $all_settings = $settings = $this->get_template_options();
-            $settings = $all_settings[$name];
-            // if the setting does not exist, take the first you can get
-            if (!$settings) {
-                $name = array_shift(array_keys($all_settings));
+            if( array_key_exists( $name, $all_settings) ) {
+                $settings = $all_settings[$name];
+            } else {
+                // if the setting does not exist, take the first you can get
+                $name = array_keys($all_settings);
+                $name = array_shift($name);
             }
 
             return $name;
