@@ -461,11 +461,11 @@ if (!class_exists('JustArchiveTemplates')) {
         private function settings_page_create_action( $settings )
         {
             $new_template_name = '';
-            if( isset($_POST) && array_key_exists('just_archive_template_new_name', $_POST)) {
+            if( isset($_POST) && array_key_exists('just_archive_templates_new_template_name', $_POST)) {
                 $new_template_name = sanitize_text_field(wp_unslash($_POST['just_archive_templates_new_template_name']));
             }
 
-            if (array_key_exists($new_template_name, $settings)) {
+            if (array_key_exists($new_template_name, $settings) || $new_template_name == '' ) {
                 $success = false;
             } else {
                 $settings[$new_template_name] = [
