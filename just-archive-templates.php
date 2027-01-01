@@ -137,7 +137,7 @@ if (!class_exists('JustArchiveTemplates')) {
             // check wp version
             if (!version_compare($wp_version, '3.0', '>=')) {
                 deactivate_plugins(__FILE__);
-                wp_die(wp_sprintf('%s: '.__('Sorry, This plugin requires WordPress 3.0+', 'just-archive-templates'), self::get_plugin_data('Name')));
+                wp_die(esc_html(wp_sprintf('%s: '.__('Sorry, This plugin requires WordPress 3.0+', 'just-archive-templates'), self::get_plugin_data('Name'))));
             }
 
             // set default template name
@@ -174,15 +174,13 @@ if (!class_exists('JustArchiveTemplates')) {
 
         public function ajax_page()
         {
-            $shortcode_attributes = isset($_GET['shortcode_attributes']) ? $_GET['shortcode_attributes'] : null;
+            $shortcode_attributes = isset($_GET['shortcode_attributes']) ? wp_unslash($_GET['shortcode_attributes']) : null;
 
             if (is_null($shortcode_attributes) || empty($shortcode_attributes)) {
                 exit;
             }
 
-            $html = $this->shortcode($shortcode_attributes);
-
-            echo $html;
+            echo $this->shortcode($shortcode_attributes);
 
             exit;
         }
@@ -320,19 +318,19 @@ if (!class_exists('JustArchiveTemplates')) {
             $total_pages = ceil($total_items / $items_per_page);
             $current_page = $this->get_current_page_number();
 
-            $current_url = 'http'.(isset($_SERVER['HTTPS']) ? 's' : '').'://'."{$_SERVER['HTTP_HOST']}/{$_SERVER['REQUEST_URI']}";
+            $current_url = sanitize_url('http'.(isset($_SERVER['HTTPS']) ? 's' : '').'://'."{$_SERVER['HTTP_HOST']}/{$_SERVER['REQUEST_URI']}");
             ?>
 			<ul class="just-archive-templates-pagination">
 			<?php for ($i = 1; $i <= $total_pages; ++$i) { ?>
 				<li class="just-archive-templates-pagination-item">
 					<?php if ($current_page === $i) { ?>
-						<?php echo $i; ?>
+						<?php echo esc_html($i); ?>
 					<?php } else { ?>
 						<a
 							href="<?php echo esc_attr(add_query_arg('just_archive_templates_page', $i, $current_url)); ?>"
 							class="just-archive-templates-pagination-link"
 							data-page="<?php echo esc_attr($i); ?>">
-							<?php echo $i; ?>
+							<?php echo esc_html($i); ?>
 						</a>
 					<?php } ?>
 				</li>
@@ -452,7 +450,7 @@ if (!class_exists('JustArchiveTemplates')) {
 					<div class="updated">
 						<p><?php
                         // Translators: 1: template name
-                        echo wp_sprintf(__('Template "%1s" is now your default. All [ArchiveTemplate ...] shortcodes without a template option will use this to display the archive.', 'just-archive-templates'), $_POST['choose_template_name']);
+                        echo esc_html(wp_sprintf(__('Template "%1s" is now your default. All [ArchiveTemplate ...] shortcodes without a template option will use this to display the archive.', 'just-archive-templates'), $_POST['choose_template_name']));
                         ?>
 						</p>
 					</div>
@@ -478,7 +476,7 @@ if (!class_exists('JustArchiveTemplates')) {
 						<p>
 							<?php
                             // Translators: 1: name of the template.
-                            echo wp_sprintf(__('Template "%1s" deleted.', 'just-archive-templates'), $current_template); ?>
+                            echo esc_html(wp_sprintf(__('Template "%1s" deleted.', 'just-archive-templates'), $current_template)); ?>
 						</p>
 					</div>
 				<?php
@@ -541,7 +539,7 @@ if (!class_exists('JustArchiveTemplates')) {
 							<p>
 								<?php
                                 // Translators: 1: name of the template.
-                                echo wp_sprintf(__('Template "%1s" created.', 'just-archive-templates'), $_POST['just_archive_templates_new_template_name']); ?>
+                                echo esc_html(wp_sprintf(__('Template "%1s" created.', 'just-archive-templates'), $_POST['just_archive_templates_new_template_name'])); ?>
 							</p>
 						</div>
 					<?php
@@ -552,7 +550,7 @@ if (!class_exists('JustArchiveTemplates')) {
 							<p>
 								<?php
                                 // Translators: 1: name of the template.
-                                echo wp_sprintf(__('Template "%1s" already exists.', 'just-archive-templates'), $_POST['just_archive_templates_new_template_name']); ?>
+                                echo esc_html(wp_sprintf(__('Template "%1s" already exists.', 'just-archive-templates'), $_POST['just_archive_templates_new_template_name'])); ?>
 							</p>
 						</div>
 					<?php
@@ -575,11 +573,11 @@ if (!class_exists('JustArchiveTemplates')) {
 			<div class="wrap">
 				<div id="icon-options-general" class="icon32"></div>
 				<h2 class="nav-tab-wrapper">
-					<a href="<?php echo admin_url('options-general.php?page=just_archive_templates_options_handle'); ?>" class="nav-tab <?php echo ($tab == 'edit') ? 'nav-tab-active' : ''; ?>">
-						<?php echo __('Edit Templates', 'just-archive-templates'); ?>
+					<a href="<?php echo esc_html(admin_url('options-general.php?page=just_archive_templates_options_handle')); ?>" class="nav-tab <?php echo esc_attr(($tab == 'edit') ? 'nav-tab-active' : '');?>">
+						<?php echo esc_html__('Edit Templates', 'just-archive-templates'); ?>
 					</a>
-					<a href="<?php echo admin_url('options-general.php?page=just_archive_templates_options_handle&tab=add'); ?>" class="nav-tab <?php echo ($tab == 'add') ? 'nav-tab-active' : ''; ?>">
-						<?php echo __('Add Templates', 'just-archive-templates'); ?>
+					<a href="<?php echo esc_html(admin_url('options-general.php?page=just_archive_templates_options_handle&tab=add')); ?>" class="nav-tab <?php echo esc_attr(($tab == 'add') ? 'nav-tab-active' : ''); ?>">
+						<?php echo esc_html__('Add Templates', 'just-archive-templates'); ?>
 					</a>
 				</h2>
 
@@ -740,18 +738,18 @@ if (!class_exists('JustArchiveTemplates')) {
             }
             ?>
 					<div id="wp-just-archive-templates-usagebox" class="postbox">
-						<h3><span><?php _e('Examples', 'just-archive-templates'); ?></span></h3>
+						<h3><span><?php esc_html_e('Examples', 'just-archive-templates'); ?></span></h3>
 						<div class="inside">
 							<p>
-								<?php echo __('Here are some example shortcodes. Copy them into any of your posts or pages and modify to your liking.', 'just-archive-templates'); ?>
+								<?php echo esc_html__('Here are some example shortcodes. Copy them into any of your posts or pages and modify to your liking.', 'just-archive-templates'); ?>
 							</p>
 							<p>
 								<input type="text" name="example1" class="large-text" value='[ArchiveTemplate<?php echo esc_attr($template_part); ?>category="kitten"]'>
-								<?php echo __('Display all posts in the "kitten" category.', 'just-archive-templates'); ?>
+								<?php echo esc_html__('Display all posts in the "kitten" category.', 'just-archive-templates'); ?>
 							</p>
 							<p>
 								<input type="text" name="example2" class="large-text" value='[ArchiveTemplate<?php echo esc_attr($template_part); ?>tag="kitten"]'>
-								<?php echo __('Display all posts tagged with "kitten".', 'just-archive-templates'); ?>
+								<?php echo esc_html__('Display all posts tagged with "kitten".', 'just-archive-templates'); ?>
 							</p>
 							<p>
 								<input type="text" name="example3" class="large-text" value='[ArchiveTemplate<?php echo esc_attr($template_part); ?>query="year=1984"]'>
@@ -763,24 +761,24 @@ if (!class_exists('JustArchiveTemplates')) {
 					</div>
 
 					<div id="wp-just-archive-templates-placeholders" class="postbox">
-						<h3><span><?php _e('Placeholders', 'just-archive-templates'); ?></span></h3>
+						<h3><span><?php esc_html_e('Placeholders', 'just-archive-templates'); ?></span></h3>
 						<div class="inside">
 							<div class="inline-pre">
 								<p>
-								  	<pre>%TITLE%</pre><br/><?php echo __('The post title.', 'just-archive-templates'); ?> <br/><br/>
-								  	<pre>%PERMALINK%</pre><br/><?php echo __('The post permalink.', 'just-archive-templates'); ?> <br/><br/>
-								  	<pre>%AUTHOR%</pre><br/><?php echo __('The post author.', 'just-archive-templates'); ?> <br/><br/>
-								  	<pre>%CATEGORIES%</pre><br/><?php echo __('The post categories as unordered list.', 'just-archive-templates'); ?> <br/><br/>
+								  	<pre>%TITLE%</pre><br/><?php echo esc_html__('The post title.', 'just-archive-templates'); ?> <br/><br/>
+								  	<pre>%PERMALINK%</pre><br/><?php echo esc_html__('The post permalink.', 'just-archive-templates'); ?> <br/><br/>
+								  	<pre>%AUTHOR%</pre><br/><?php echo esc_html__('The post author.', 'just-archive-templates'); ?> <br/><br/>
+								  	<pre>%CATEGORIES%</pre><br/><?php echo esc_html__('The post categories as unordered list.', 'just-archive-templates'); ?> <br/><br/>
 								  	<pre>%CATEGORIES|...%</pre><br/><?php echo __('The post categories with a custom separator. Example: <pre>%CATEGORIES|, %</pre>', 'just-archive-templates'); ?> <br/><br/>
-								  	<pre>%TAGS%</pre><br/><?php echo __('The post tags with default separator.', 'just-archive-templates'); ?> <br/><br/>
+								  	<pre>%TAGS%</pre><br/><?php echo esc_html__('The post tags with default separator.', 'just-archive-templates'); ?> <br/><br/>
 								  	<pre>%TAGS|...%</pre><br/><?php echo __('The post tags with a custom separator. Example: <pre>%TAGS|, %</pre>', 'just-archive-templates'); ?> <br/><br/>
-								  	<pre>%EXCERPT%</pre><br/><?php echo __('The post excerpt.', 'just-archive-templates'); ?> <br/><br/>
+								  	<pre>%EXCERPT%</pre><br/><?php echo esc_html__('The post excerpt.', 'just-archive-templates'); ?> <br/><br/>
 								  	<pre>%POST_META|...%</pre><br/><?php echo __('Any post meta. Example: <pre>%POST_META|duration%</pre>', 'just-archive-templates'); ?> <br/><br/>
 								  	<pre>%POST_META|...|...%</pre><br/><?php echo __('Any post meta list, separated by custom HTML. Example: <pre>%POST_META|guest|&lt;br&gt;%</pre>', 'just-archive-templates'); ?> <br/><br/>
-								  	<pre>%DATE%</pre><br/><?php echo __('The post date with default format.', 'just-archive-templates'); ?> <br/><br/>
+								  	<pre>%DATE%</pre><br/><?php echo esc_html__('The post date with default format.', 'just-archive-templates'); ?> <br/><br/>
 								  	<pre>%DATE|...%</pre><br/><?php echo __('The post date with custom format. Example: <pre>%DATE|Y/m/d%</pre>', 'just-archive-templates'); ?> <br/><br/>
 								  	<pre>%POST_THUMBNAIL|...x...%</pre><br/><?php echo __('The post thumbnail with certain dimensions. Example: <pre>%POST_THUMBNAIL|75x75%</pre>', 'just-archive-templates'); ?> <br/><br/>
-								  	<pre>%COMMENTS%</pre><br/><?php echo __('The post comment count.', 'just-archive-templates'); ?> <br/><br/>
+								  	<pre>%COMMENTS%</pre><br/><?php echo esc_html__('The post comment count.', 'just-archive-templates'); ?> <br/><br/>
 								  	<pre>%ACF|field_name%</pre><br/><?php
                                     // Translators: 1: a link to advancedcustomfields.com 2: a link to the get_field docs on advancedcustomfields.com
                                     echo sprintf(__('Display %1$s field. Uses the %2$s function.', 'just-archive-templates'),
@@ -804,7 +802,7 @@ if (!class_exists('JustArchiveTemplates')) {
 				<div id="post-body">
 					<div id="post-body-content">
 						<div class="postbox">
-							<h3><span><?php _e('Add Template', 'just-archive-templates'); ?></span></h3>
+							<h3><span><?php esc_html_e('Add Template', 'just-archive-templates'); ?></span></h3>
 
 							<div class="inside">
 								<form action="" method="post">
@@ -814,12 +812,12 @@ if (!class_exists('JustArchiveTemplates')) {
 										<tbody>
 											<tr>
 												<th scope="row">
-													<?php echo __('New Template Name', 'just-archive-templates'); ?>
+													<?php echo esc_html__('New Template Name', 'just-archive-templates'); ?>
 												</th>
 												<td>
 													<input type="text" name="just_archive_templates_new_template_name" value="" id="just_archive_templates_new_template_name" class="large-text">
 													<p>
-														<small><?php echo __('This name will be used in the shortcode to identify the template.<br/>Example: If you name the template "rockstar", then you can use it with a shortcode like <em>[ArchiveTemplate template="rockstar" category="..."]</em>', 'just-archive-templates'); ?></small>
+														<small><?php echo esc_html__('This name will be used in the shortcode to identify the template.<br/>Example: If you name the template "rockstar", then you can use it with a shortcode like <em>[ArchiveTemplate template="rockstar" category="..."]</em>', 'just-archive-templates'); ?></small>
 													</p>
 												</td>
 											</tr>
@@ -827,7 +825,7 @@ if (!class_exists('JustArchiveTemplates')) {
 									</table>
 
 									<p class="submit">
-										<input type="submit" class="button-primary" value="<?php _e('Add New Template', 'just-archive-templates'); ?>" />
+										<input type="submit" class="button-primary" value="<?php esc_html_e('Add New Template', 'just-archive-templates'); ?>" />
 									</p>
 
 									<br class="clear" />
@@ -882,9 +880,9 @@ if (!class_exists('JustArchiveTemplates')) {
 						<?php // only allow template switching when there is more than one?>
 						<?php if (count($all_template_settings) > 1) { ?>
 							<div id="switch_template" class="postbox">
-								<h3><span><?php _e('Choose Template', 'just-archive-templates'); ?></span></h3>
+								<h3><span><?php esc_html_e('Choose Template', 'just-archive-templates'); ?></span></h3>
 								<div class="inside">
-									<form action="<?php echo admin_url('options-general.php'); ?>" method="get">
+									<form action="<?php echo esc_url(admin_url('options-general.php')); ?>" method="get">
                                         <?php wp_nonce_field('save', '_just_archive_templates_nonce'); ?>
 										<input type="hidden" name="tab" value="edit" />
 										<input type="hidden" name="page" value="just_archive_templates_options_handle">
@@ -904,13 +902,13 @@ if (!class_exists('JustArchiveTemplates')) {
 											<tbody>
 												<tr>
 													<th scope="row">
-														<?php echo __('Template to edit', 'just-archive-templates'); ?>
+														<?php echo esc_html__('Template to edit', 'just-archive-templates'); ?>
 													</th>
 													<td>
 														<?php // TODO: move style stuff to css block/file?>
 														<select name="choose_template_name" id="choose_template_name" style="width:99%">
 															<?php foreach ($all_template_settings as $template_name => $template_settings) { ?>
-																<option value="<?php echo esc_attr($template_name); ?>" <?php echo ($template_name == $name) ? 'selected="selected"' : ''; ?>><?php echo $template_name.(($template_name == $default_template) ? ' '.__('(default)', 'just-archive-templates') : ''); ?></option>
+																<option value="<?php echo esc_attr($template_name); ?>" <?php echo esc_attr(($template_name == $name) ? 'selected="selected"' : ''); ?>><?php echo esc_html($template_name.(($template_name == $default_template) ? ' '.__('(default)', 'just-archive-templates') : '')); ?></option>
 															<?php } ?>
 														</select>
 													</td>
@@ -919,7 +917,7 @@ if (!class_exists('JustArchiveTemplates')) {
 										</table>
 
 										<p class="submit" id="choose_template_button">
-											<input type="submit" class="button-primary" value="<?php _e('Choose Template', 'just-archive-templates'); ?>" />
+											<input type="submit" class="button-primary" value="<?php esc_html_e('Choose Template', 'just-archive-templates'); ?>" />
 										</p>
 
 										<br class="clear" />
@@ -934,7 +932,7 @@ if (!class_exists('JustArchiveTemplates')) {
 							<h3>
 								<span><?php
                                 // Translators: 1: the template name
-                                echo wp_sprintf(__('Settings for "%1s" Template', 'just-archive-templates'), $name); ?></span>
+                                echo esc_html(wp_sprintf(__('Settings for "%1s" Template', 'just-archive-templates'), $name)); ?></span>
 							</h3>
 							<div class="inside">
 
@@ -942,18 +940,18 @@ if (!class_exists('JustArchiveTemplates')) {
 									<tbody>
 										<tr valign="top">
 											<th scope="row">
-												<h4><?php echo __('Template', 'just-archive-templates'); ?></h4>
+												<h4><?php echo esc_html__('Template', 'just-archive-templates'); ?></h4>
 											</th>
                                             <td style="valign: center;text-align: left;">
                                                 <?php if ($name == self::get_default_template_name()) { ?>
-                                                    <?php _e('Default Template', 'just-archive-templates'); ?>
+                                                    <?php esc_html_e('Default Template', 'just-archive-templates'); ?>
                                                 <?php } else { ?>
-                                                    <form action="<?php echo admin_url('options-general.php?page=just_archive_templates_options_handle'); ?>" method="post">
+                                                    <form action="<?php echo esc_url(admin_url('options-general.php?page=just_archive_templates_options_handle')); ?>" method="post">
                                                         <?php wp_nonce_field('make_default', '_just_archive_templates_nonce'); ?>
                                                         <input type="hidden" name="choose_template_name" value="<?php echo esc_attr($name); ?>">
                                                         <input type="hidden" name="tab" value="edit">
                                                         <input type="hidden" name="action" value="change_default">
-                                                        <input type="submit" class="button-secondary" name="change_default" value="<?php _e('Set to Default', 'just-archive-templates'); ?>" style="position:relative; bottom:3px">
+                                                        <input type="submit" class="button-secondary" name="change_default" value="<?php esc_html_e('Set to Default', 'just-archive-templates'); ?>" style="position:relative; bottom:3px">
 
                                                     </form>
                                                 <?php } ?>
@@ -961,7 +959,7 @@ if (!class_exists('JustArchiveTemplates')) {
                                         </tr>
                                     </tbody>
 
-                                    <form action="<?php echo admin_url('options-general.php?page=just_archive_templates_options_handle'); ?>" method="post">
+                                    <form action="<?php echo esc_url(admin_url('options-general.php?page=just_archive_templates_options_handle')); ?>" method="post">
 									<?php wp_nonce_field('edit', '_just_archive_templates_nonce'); ?>
 									<input type="hidden" name="choose_template_name" value="<?php echo esc_attr($name); ?>">
 									<input type="hidden" name="tab" value="edit">
@@ -972,48 +970,48 @@ if (!class_exists('JustArchiveTemplates')) {
 										<tbody>
 											<tr>
 												<th scope="row">
-													<?php echo __('Before', 'just-archive-templates'); ?>
+													<?php echo esc_html__('Before', 'just-archive-templates'); ?>
 												</th>
 												<td valign="top">
 													<div id="just_archive_templates_template_before_editor" style="height: 200px"><?php echo htmlentities($settings['template_before']); ?></div>
 													<textarea name="<?php echo esc_attr($field_name); ?>[template_before]" rows="6" class="large-text" id="just_archive_templates_template_before"><?php echo $settings['template_before']; ?></textarea>
 													<p>
-														<small><?php echo __('Add HTML to be displayed before the archive loop.', 'just-archive-templates'); ?></small>
+														<small><?php echo esc_html__('Add HTML to be displayed before the archive loop.', 'just-archive-templates'); ?></small>
 													</p>
 												</td>
 											</tr>
 											<tr>
 												<th scope="row">
-													<?php echo __('Element', 'just-archive-templates'); ?>
+													<?php echo esc_html__('Element', 'just-archive-templates'); ?>
 												</th>
 												<td valign="top">
 													<div id="just_archive_templates_template_editor" style="height: 300px"><?php echo htmlentities($settings['template']); ?></div>
 													<textarea name="<?php echo esc_attr($field_name); ?>[template]" rows="10" class="large-text" id="just_archive_templates_template"><?php echo $settings['template']; ?></textarea>
 													<p>
-														<small><?php echo __('Add HTML for each archive element. Use placeholder tags to display post data.', 'just-archive-templates'); ?></small>
+														<small><?php echo esc_html__('Add HTML for each archive element. Use placeholder tags to display post data.', 'just-archive-templates'); ?></small>
 													</p>
 												</td>
 											</tr>
 											<tr>
 												<th scope="row">
-													<?php echo __('After', 'just-archive-templates'); ?>
+													<?php echo esc_html__('After', 'just-archive-templates'); ?>
 												</th>
 												<td valign="top">
 													<div id="just_archive_templates_template_after_editor" style="height: 200px"><?php echo htmlentities($settings['template_after']); ?></div>
 													<textarea name="<?php echo esc_attr($field_name); ?>[template_after]" rows="6" class="large-text" id="just_archive_templates_template_after"><?php echo $settings['template_after']; ?></textarea>
 													<p>
-														<small><?php echo __('Add HTML to be displayed after the archive loop.', 'just-archive-templates'); ?></small>
+														<small><?php echo esc_html__('Add HTML to be displayed after the archive loop.', 'just-archive-templates'); ?></small>
 													</p>
 												</td>
 											</tr>
 											<tr valign="top">
 												<th scope="row" colspan="2">
-													<h4><?php echo __('Other', 'just-archive-templates'); ?></h4>
+													<h4><?php echo esc_html__('Other', 'just-archive-templates'); ?></h4>
 												</th>
 											</tr>
 											<tr valign="top">
 												<th scope="row">
-													<?php echo __('Custom CSS', 'just-archive-templates'); ?>
+													<?php echo esc_html__('Custom CSS', 'just-archive-templates'); ?>
 												</th>
 												<td>
 													<div id="just_archive_templates_css_editor" style="height: 300px"><?php echo htmlentities($settings['css']); ?></div>
@@ -1022,7 +1020,7 @@ if (!class_exists('JustArchiveTemplates')) {
 											</tr>
 											<tr>
 												<th scope="row">
-													<?php echo __('Default Thumbnail url', 'just-archive-templates'); ?>
+													<?php echo esc_html__('Default Thumbnail url', 'just-archive-templates'); ?>
 												</th>
 												<td valign="top">
 													<input type="text" name="<?php echo esc_attr($field_name); ?>[default_thumb]" value="<?php echo esc_attr($settings['default_thumb']); ?>" id="just_archive_templates_default_thumb" class="large-text">
@@ -1033,7 +1031,7 @@ if (!class_exists('JustArchiveTemplates')) {
 											</tr>
 											<tr>
 												<th scope="row">
-													<?php echo __('Template Name', 'just-archive-templates'); ?>
+													<?php echo esc_html__('Template Name', 'just-archive-templates'); ?>
 												</th>
 												<td valign="top">
 													<input type="text" name="<?php echo esc_attr($field_name); ?>[name]" value="<?php echo esc_attr($settings['name']); ?>" id="just_archive_templates_name" class="large-text">
@@ -1046,8 +1044,8 @@ if (!class_exists('JustArchiveTemplates')) {
 									</table>
 
 									<p class="submit">
-										<input type="submit" class="button-primary" value="<?php _e('Save Changes', 'just-archive-templates'); ?>" style="float:right" />
-										<input type="submit" class="button-secondary" style="color:#BC0B0B; margin-right:20px; float: right" name="delete" value="<?php _e('delete permanently', 'just-archive-templates'); ?>">
+										<input type="submit" class="button-primary" value="<?php esc_html_e('Save Changes', 'just-archive-templates'); ?>" style="float:right" />
+										<input type="submit" class="button-secondary" style="color:#BC0B0B; margin-right:20px; float: right" name="delete" value="<?php esc_html_e('delete permanently', 'just-archive-templates'); ?>">
 									</p>
 
 									<br class="clear" />
