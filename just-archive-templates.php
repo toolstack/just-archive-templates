@@ -164,7 +164,7 @@ HTML;
         {
             $default_name = self::get_default_template_name();
             $settings = $this->get_template_options();
-            if (!isset($settings[$default_name])) {
+            if (!array_key_exists($default_name, $settings)) {
                 // TODO: refactor model just_archive_templates_settings::new
                 // TODO: refactor model just_archive_templates_settings::new_with_defaults
                 $settings[$default_name] = [
@@ -181,7 +181,7 @@ HTML;
 
         public function ajax_page()
         {
-            $shortcode_attributes = isset($_GET['shortcode_attributes']) ? wp_unslash($_GET['shortcode_attributes']) : null;
+            $shortcode_attributes = array_key_exists('shortcode_attributes', $_GET) ? wp_unslash($_GET['shortcode_attributes']) : null;
 
             if (is_null($shortcode_attributes) || empty($shortcode_attributes)) {
                 exit;
@@ -237,7 +237,7 @@ HTML;
 
         public function get_current_page_number()
         {
-            return isset($_GET['just_archive_templates_page']) && $_GET['just_archive_templates_page'] ? (int) $_GET['just_archive_templates_page'] : 1;
+            return array_key_exists('just_archive_templates_page', $_GET) ? (int) esc_html(wp_unslash($_GET['just_archive_templates_page'])) : 1;
         }
 
         public function add_pagination_parameters($parameters)
@@ -325,7 +325,7 @@ HTML;
             $total_pages = ceil($total_items / $items_per_page);
             $current_page = $this->get_current_page_number();
 
-            $current_url = sanitize_url('http'.(isset($_SERVER['HTTPS']) ? 's' : '').'://'."{$_SERVER['HTTP_HOST']}/{$_SERVER['REQUEST_URI']}");
+            $current_url = sanitize_url('http'.(array_key_exists('HTTPS', $_SERVER) ? 's' : '').'://'."{$_SERVER['HTTP_HOST']}/{$_SERVER['REQUEST_URI']}");
             ?>
 			<ul class="just-archive-templates-pagination">
 			<?php for ($i = 1; $i <= $total_pages; ++$i) { ?>
@@ -363,7 +363,7 @@ HTML;
 
         public function settings_page()
         {
-            $tab = (isset($_REQUEST['tab']) && $_REQUEST['tab'] == 'add') ? 'add' : 'edit';
+            $tab = (array_key_exists('tab', $_REQUEST) && $_REQUEST['tab'] == 'add') ? 'add' : 'edit';
             $current_template = $this->get_current_template_name();
             $settings = $this->get_template_options();
 
@@ -375,7 +375,7 @@ HTML;
             }
 
             // CHANGE DEFAULT action
-            if (isset($_POST['change_default']) && strlen($_POST['choose_template_name']) > 0) {
+            if (array_key_exists('change_default', $_POST) && strlen($_POST['choose_template_name']) > 0) {
                 if (!wp_verify_nonce($_REQUEST['_just_archive_templates_nonce'], 'make_default')) {
                     return;
                 }
@@ -392,7 +392,7 @@ HTML;
 				<?php
             }
             // DELETE action
-            elseif (isset($_POST['delete']) && strlen($_POST['delete']) > 0) {
+            elseif (array_key_exists('delete', $_POST) && strlen($_POST['delete']) > 0) {
                 if (!wp_verify_nonce($_REQUEST['_just_archive_templates_nonce'], 'edit')) {
                     return;
                 }
@@ -417,7 +417,7 @@ HTML;
 				<?php
             }
             // EDIT action
-            elseif (isset($_POST['action']) && $_POST['action'] == 'edit') {
+            elseif (array_key_exists('action', $_POST) && $_POST['action'] == 'edit') {
                 if (!wp_verify_nonce($_REQUEST['_just_archive_templates_nonce'], 'edit')) {
                     return;
                 }
@@ -439,12 +439,12 @@ HTML;
                 update_option('just_archive_templates', $settings);
             }
             // CREATE action
-            elseif (isset($_POST['just_archive_templates_new_template_name'])) {
+            elseif (array_key_exists('just_archive_templates_new_template_name', $_POST)) {
                 if (!wp_verify_nonce($_REQUEST['_just_archive_templates_nonce'], 'create')) {
                     return;
                 }
 
-                if (isset($settings[$_POST['just_archive_templates_new_template_name']])) {
+                if (array_key_exists($_POST['just_archive_templates_new_template_name'], $settings)) {
                     $success = false;
                 } else {
                     $settings[$_POST['just_archive_templates_new_template_name']] = [
@@ -773,14 +773,14 @@ HTML;
         private function get_current_template_name()
         {
             // check template chooser
-            $name = (isset($_REQUEST['choose_template_name'])) ? $_REQUEST['choose_template_name'] : false;
+            $name = (array_key_exists('choose_template_name', $_REQUEST)) ? $_REQUEST['choose_template_name'] : false;
             // check if a new template has been created
-            $name = (!$name && isset($_POST['just_archive_templates_new_template_name'])) ? $_POST['just_archive_templates_new_template_name'] : $name;
+            $name = (!$name && array_key_exists('just_archive_templates_new_template_name', $_POST)) ? $_POST['just_archive_templates_new_template_name'] : $name;
             // fallback to 'default' template
             $name = (!$name) ? self::get_default_template_name() : $name;
 
             // check if template has been renamed
-            if (isset($_POST['just_archive_templates'][$name]) && $_POST['just_archive_templates'][$name]['name'] != $name) {
+            if (array_key_exists('just_archive_templates', $_POST) && array_key_exists($name, $_POST['just_archive_templates']) && $_POST['just_archive_templates'][$name]['name'] != $name) {
                 $name = $_POST['just_archive_templates'][$name]['name'];
             }
 
