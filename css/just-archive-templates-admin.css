@@ -10,3 +10,34 @@
     background-color: lightskyblue;
     color: white;
 }
+
+.postbox table tbody tr td {
+    vertical-align: middle;
+    text-align: left;
+}
+
+.just-archive-templates-save {
+    float: right;
+}
+
+.just-archive-templates-delete {
+    color: white !important;
+    margin-right: 20px !important;
+    float: right !important;
+    border-color: #BC0B0B !important;
+    background-color: #BC0B0B !important;
+}
+
+.just-archive-templates-change-default {
+    position: relative !important;
+    bottom: 3px !important;
+}
+
+#just_archive_templates_template_before_editor,
+#just_archive_templates_template_after_editor {
+    height: 200px;
+}
+
+#just_archive_templates_template_editor {
+    height: 300px;
+}
