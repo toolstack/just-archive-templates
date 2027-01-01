@@ -123,6 +123,7 @@ if (!class_exists('JustArchiveTemplates')) {
         {
             if (filter_input(INPUT_GET, 'page') === 'just_archive_templates_options_handle') {
                 wp_enqueue_script('just-archive-templates-ace', plugins_url('vendor/ace/ace.js', __FILE__));
+                wp_enqueue_script('just-archive-templates-admin', plugins_url('js/just-archive-templates-admin.js', __FILE__));
             }
         }
 
@@ -1052,40 +1053,6 @@ if (!class_exists('JustArchiveTemplates')) {
 
 								</form>
 							</div> <!-- .inside -->
-
-							<script type="text/javascript">
-							jQuery(document).ready(function($) {
-								var edit_fields = [
-									'just_archive_templates_template_before',
-									'just_archive_templates_template',
-									'just_archive_templates_template_after',
-									'just_archive_templates_css'
-								];
-
-								$.each(edit_fields, function(index, editor_field_id) {
-									var editor = ace.edit(editor_field_id + "_editor");
-									var textarea = $('#' + editor_field_id).hide();
-									var mode = 'html';
-
-									if (textarea.data('mode')) {
-										mode = textarea.data('mode');
-									};
-
-									// fix console deprecation warning
-									editor.$blockScrolling = Infinity;
-
-									editor.getSession().setValue(textarea.val());
-									editor.getSession().on('change', function(){
-										textarea.val(editor.getSession().getValue());
-									});
-
-									editor.setTheme("ace/theme/chrome");
-									editor.getSession().setMode("ace/mode/" + mode);
-									editor.session.setUseWorker(false); // disable warnings/errors
-								});
-							});
-							</script>
-
 						</div> <!-- #settings -->
 					</div> <!-- #post-body-content -->
 				</div> <!-- #post-body -->
