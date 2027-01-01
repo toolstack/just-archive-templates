@@ -11,6 +11,8 @@ WordPress plugin to display an archive by category, tag or custom query. Customi
 
 == Description ==
 
+This is a fork of the great Archivist plugin that was closed due to security issues a while ago.  The code has been reviewed and updated with fixes and additional functionality to make it even better!
+
 = Quick Start =
 
 The plugin assumes your articles are well categorized.
@@ -102,117 +104,7 @@ You can add as many templates as you like. Think twice before deleting one. If i
 
 = 2.0.0 =
 
+* Release date: TBD
 * Forked from "Archivist - Custom Archive Templates" after closure on wp.org due to security issues
 * Various fixes and upgrades
-
-= 1.7.7 =
-
-* fix security issues (XSS)
-
-= 1.7.5 =
-
-* fix PHP 8 compatibility
-* fix security issues
-
-= 1.7.4 =
-
-* add Chinese language files
-
-= 1.7.3 =
-
-* fix use of PHP 5.4 syntax
-
-= 1.7.2 =
-
-* fix: define own ajaxurl in case the global one is not defined
-
-= 1.7.1 =
-
-* fix: set jQuery as dependency
-
-= 1.7 =
-
-* New Feature: Pagination. Use `pagination="10"` as shortcode parameter to paginate your archive with 10 items per page. See readme for more details.
-* New Feature: Support for ACF Fields. `%ACF|field_name%` - Display [ACF](https://www.advancedcustomfields.com) field. Uses the [`get_field()`](https://www.advancedcustomfields.com/resources/get_field/) function.
-
-This update is sponsored by [Light Aware](http://lightaware.org/).
-
-= 1.6 =
-
-* Enhancement: Use Ace editor with HTML and CSS syntax highlighting
-* Fix: PHP warnings
-* Fix: Some links in about box
-
-= 1.5.1 =
-* Hotfix: Typo, sorry
-
-= 1.5 =
-* Enhancement: display_by_query: default to displaying all posts (like tag and category display)
-* Feature: enable shortcodes in templates
-
-= 1.4.1 =
-* hotfix: forgot to deploy a new file to svn
-
-= 1.4 =
-* restore PHP 5.2 backwards compatibility
-
-= 1.3.8 =
-* fix default thumb bug
-* add support for post meta lists
-* add plugin repo banner
-
-= 1.3.7 =
-* fix typo (prevented custom css from being used)
-
-= 1.3.6 =
-* fix bug using query parameter in shortcode
-
-= 1.3.4 & 1.3.5 =
-* minor capability fix
-
-= 1.3.3 =
-* generic backslash fix
-
-= 1.3.2 =
-* you can now set any template as the default
-* current default template more easily recognizable (bold font & marked in template chooser)
-* add internal version number so update and compatibility scripts get run only when needed
-* Bugfixes (Settings Validation, backslashes, ...)
-
-= 1.3.1 =
-* fix backward compatibility issue
-
-= 1.3.0 =
-* templates can be renamed
-* "default" template can be renamed, too
-* when you delete the last template, the "edit template" tab is deactivated until you create a new one
-* some bug fixes
-
-= 1.2.2, 1.2.3 =
-* Hotfixes
-
-= 1.2.1 =
-* add missing textdomains
-
-= 1.2.0 =
-* allow for multiple templates
-* add an examples block in the sidebar
-
-= 1.1.0 =
-* add fallback thumbnail
-* new options page
-
-= 1.0.1 =
-* fix typos
-
-= 1.0 =
-* change name to Archivist - "Custom Archive Templates"
-* change shortcode
-
-= 0.9 =
-* It's alive!
-
-== Upgrade Notice ==
-
-= 0.9 to 1.0 =
-* change your shortcodes to [ArchiveTemplate ...]
+* Previous changelog deleted for brevity.
