@@ -27,4 +27,11 @@ jQuery(document).ready(function($) {
         editor.getSession().setMode("ace/mode/" + mode);
         editor.session.setUseWorker(false); // disable warnings/errors
     });
+
+    highligh_background_color =  $('a.wp-menu-open').css("background-color");
+    highligh_foreground_color =  $('a.wp-menu-open').css("color");
+    $('.postbox').children('h3').each(function() {
+        $(this).css('background-color', highligh_background_color);
+        $(this).css('color', highligh_foreground_color);
+    });
 });
