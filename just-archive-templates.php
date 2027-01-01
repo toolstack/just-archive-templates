@@ -183,7 +183,7 @@ HTML;
         {
             $shortcode_attributes = array_key_exists('shortcode_attributes', $_GET) ? wp_unslash($_GET['shortcode_attributes']) : null;
 
-            if (is_null($shortcode_attributes) || empty($shortcode_attributes)) {
+            if (is_null($shortcode_attributes) || empty($shortcode_attributes) || wp_verify_nonce($shortcode_attributes['wp_nonce'])) {
                 exit;
             }
 
@@ -333,6 +333,7 @@ HTML;
 					<?php if ($current_page === $i) { ?>
 						<?php echo esc_html($i); ?>
 					<?php } else { ?>
+                        <?php wp_nonce_field('pagination', '_just_archive_templates_nonce'); ?>
 						<a
 							href="<?php echo esc_attr(add_query_arg('just_archive_templates_page', $i, $current_url)); ?>"
 							class="just-archive-templates-pagination-link"
