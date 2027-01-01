@@ -50,6 +50,8 @@
 
         var page = $(this).data('page');
         var old_wrapper = $(".just_archive_templates_wrapper");
+        var nonce_wrapper = $("#_just_archive_templates_nonce")
+        var nonce = nonce_wrapper.attr('value');
 
         old_wrapper.addClass('just-archive-templates-loading');
 
@@ -58,7 +60,8 @@
             {
                 action: 'just_archive_templates_paginate',
                 just_archive_templates_page: page,
-                shortcode_attributes: just_archive_templates_shortcode_attributes
+                shortcode_attributes: just_archive_templates_shortcode_attributes,
+                wp_nonce: nonce
             },
             function (response) {
                 var new_wrapper = $(response).find('.just_archive_templates_wrapper');
