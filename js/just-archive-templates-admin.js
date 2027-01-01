@@ -7,7 +7,8 @@ jQuery(document).ready(function($) {
     ];
 
     $.each(edit_fields, function(index, editor_field_id) {
-        if( $(editor_field_id + "_editor" ).length > 0 ) {
+        editor_object = $(editor_field_id + "_editor");
+        if( typeof editor_object === 'object' && editor_object.length > 0 ) {
             var editor = ace.edit(editor_field_id + "_editor");
             var textarea = $('#' + editor_field_id).hide();
             var mode = 'html';
