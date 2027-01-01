@@ -110,7 +110,7 @@ HTML;
             add_action('wp_ajax_nopriv_just_archive_templates_paginate', [$this, 'ajax_page']);
 
             add_action('wp_enqueue_scripts', function () {
-                wp_register_script('just-archive-templates-pagination', plugins_url('js/just-archive-templates.js', __FILE__), ['jquery']);
+                wp_register_script('just-archive-templates-pagination', plugins_url('js/just-archive-templates.js', __FILE__), ['jquery'], JUST_ARCHIVE_TEMPLATES_VERSION, array('in_footer' => true));
 
                 wp_localize_script('just-archive-templates-pagination', 'just_archive_templates', [
                     'ajaxurl' => admin_url('admin-ajax.php'),
@@ -127,9 +127,9 @@ HTML;
         public function load_scripts()
         {
             if (filter_input(INPUT_GET, 'page') === 'just_archive_templates_options_handle') {
-                wp_enqueue_script('just-archive-templates-ace', plugins_url('vendor/ace/ace.js', __FILE__));
-                wp_enqueue_script('just-archive-templates-admin', plugins_url('js/just-archive-templates-admin.js', __FILE__));
-                wp_enqueue_style('just-archive-template-theme', plugins_url('css/just-archive-templates-admin.css', __FILE__));
+                wp_enqueue_script('just-archive-templates-ace', plugins_url('vendor/ace/ace.js', __FILE__), null, JUST_ARCHIVE_TEMPLATES_VERSION, array('in_footer' => true));
+                wp_enqueue_script('just-archive-templates-admin', plugins_url('js/just-archive-templates-admin.js', __FILE__), null, JUST_ARCHIVE_TEMPLATES_VERSION, array('in_footer' => true));
+                wp_enqueue_style('just-archive-template-theme', plugins_url('css/just-archive-templates-admin.css', __FILE__), null, JUST_ARCHIVE_TEMPLATES_VERSION, array('in_footer' => true));
             }
         }
 
@@ -602,7 +602,7 @@ HTML;
                return '<div>' . wp_sprintf(__('Just Archive Templates Error: Unknown template "%1s"', 'just-archive-templates'), esc_attr($template)).'</div>';
             }
 
-            wp_enqueue_style('just-archive-templates-frontend', plugins_url('css/just-archive-templates-frontend.css', __FILE__));
+            wp_enqueue_style('just-archive-templates-frontend', plugins_url('css/just-archive-templates-frontend.css', __FILE__), null, JUST_ARCHIVE_TEMPLATES_VERSION);
 
             if ($this->pagination) {
                 wp_enqueue_script('just-archive-templates-pagination');
