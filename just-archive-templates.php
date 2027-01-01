@@ -1006,11 +1006,6 @@ if (!class_exists('JustArchiveTemplates')) {
 												</td>
 											</tr>
 											<tr valign="top">
-												<th scope="row" colspan="2">
-													<h4><?php echo esc_html__('Other', 'just-archive-templates'); ?></h4>
-												</th>
-											</tr>
-											<tr valign="top">
 												<th scope="row">
 													<?php echo esc_html__('Custom CSS', 'just-archive-templates'); ?>
 												</th>
