@@ -67,7 +67,7 @@
 
                 // update URL
                 if (window.history && window.history.replaceState) {
-                    window.history.replaceState({} , '', updateURLParameter(window.location.href, 'just_archive_templatest_page', page));
+                    window.history.replaceState({} , '', updateURLParameter(window.location.href, 'just_archive_templates_page', page));
                 }
             }
         )
