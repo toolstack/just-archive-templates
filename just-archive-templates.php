@@ -169,11 +169,11 @@ HTML;
                 // TODO: refactor model just_archive_templates_settings::new_with_defaults
                 $settings[$default_name] = [
                     'name' => $default_name,
-                    'css' => $this->CSS_DEFAULT,
-                    'default_thumb' => $this->THUMB_DEFAULT,
-                    'template' => $this->TEMPLATE_DEFAULT,
-                    'template_after' => $this->TEMPLATE_AFTER_DEFAULT,
-                    'template_before' => $this->TEMPLATE_BEFORE_DEFAULT,
+                    'css' => JustArchiveTemplates::$CSS_DEFAULT,
+                    'default_thumb' => JustArchiveTemplates::$THUMB_DEFAULT,
+                    'template' => JustArchiveTemplates::$TEMPLATE_DEFAULT,
+                    'template_after' => JustArchiveTemplates::$TEMPLATE_AFTER_DEFAULT,
+                    'template_before' => JustArchiveTemplates::$TEMPLATE_BEFORE_DEFAULT,
                 ];
                 update_option('just_archive_templates', $settings);
             }
@@ -361,6 +361,136 @@ HTML;
             load_plugin_textdomain('just-archive-templates', false, $plugin_dir.'/languages');
         }
 
+        private function settings_page_change_default_action()
+        {
+            if (!wp_verify_nonce($_REQUEST['_just_archive_templates_nonce'], 'make_default')) {
+                return;
+            }
+
+            update_option('just_archive_templates_default_template_name', $_POST['choose_template_name']);
+            ?>
+                <div class="updated">
+                    <p><?php
+                    // Translators: 1: template name
+                    echo esc_html(wp_sprintf(__('Template "%1s" is now your default. All [ArchiveTemplate ...] shortcodes without a template option will use this to display the archive.', 'just-archive-templates'), $_POST['choose_template_name']));
+                    ?>
+                    </p>
+                </div>
+            <?php
+        }
+
+        private function settings_page_change_delete_action( $settings, $current_template )
+        {
+            if (!wp_verify_nonce($_REQUEST['_just_archive_templates_nonce'], 'edit')) {
+                return $settings;
+            }
+
+            if( array_key_exists( $current_template, $settings ) )
+            {
+                unset($settings[$current_template]);
+                update_option('just_archive_templates', $settings);
+            }
+
+            // if default template is deleted, make another one default
+            if ($current_template == self::get_default_template_name() && count($settings) > 0) {
+                $first_template_name = array_shift(array_keys($settings));
+                update_option('just_archive_templates_default_template_name', $first_template_name);
+            }
+
+            ?>
+                <div class="updated">
+                    <p>
+                        <?php
+                        // Translators: 1: name of the template.
+                        echo esc_html(wp_sprintf(__('Template "%1s" deleted.', 'just-archive-templates'), $current_template)); ?>
+                    </p>
+                </div>
+            <?php
+
+            return $settings;
+        }
+
+        private function settings_page_change_edit_action( $settings )
+        {
+            if (!wp_verify_nonce($_REQUEST['_just_archive_templates_nonce'], 'edit')) {
+                return $settings;
+            }
+
+            foreach ($_POST['just_archive_templates'] as $key => $value) {
+                $template_name = $key;
+                // update name
+                if ($value['name'] != $template_name) {
+                    $template_name = $value['name'];
+                    // remove old settings enry
+                    unset($settings[$key]);
+                    // update default_template_name setting
+                    update_option('just_archive_templates_default_template_name', $template_name);
+                }
+
+                // update all options
+                $settings[$template_name] = $value;
+            }
+            update_option('just_archive_templates', $settings);
+
+            return $settings;
+        }
+
+        private function settings_page_change_create_action( $settings )
+        {
+            if (!wp_verify_nonce($_REQUEST['_just_archive_templates_nonce'], 'create')) {
+                return $settings;
+            }
+
+            if (array_key_exists($_POST['just_archive_templates_new_template_name'], $settings)) {
+                $success = false;
+            } else {
+                $settings[$_POST['just_archive_templates_new_template_name']] = [
+                    'name' => $_POST['just_archive_templates_new_template_name'], // FIXME: do I have to sanitize this or does WP take care?
+                    'css' => JustArchiveTemplates::$CSS_DEFAULT,
+                    'default_thumb' => JustArchiveTemplates::$THUMB_DEFAULT,
+                    'template' => JustArchiveTemplates::$TEMPLATE_DEFAULT,
+                    'template_after' => JustArchiveTemplates::$TEMPLATE_AFTER_DEFAULT,
+                    'template_before' => JustArchiveTemplates::$TEMPLATE_BEFORE_DEFAULT,
+                ];
+
+                update_option('just_archive_templates', $settings);
+
+                // if it is the only template setting, that means the default has been deleted
+                // so we make the newly created one the new default
+                if (count($settings) === 1) {
+                    update_option('just_archive_templates_default_template_name', $_POST['just_archive_templates_new_template_name']);
+                }
+
+                $success = true;
+            }
+
+            if ($success) {
+                $tab = 'edit'; // display edit-template-form for this template
+                ?>
+                    <div class="updated">
+                        <p>
+                            <?php
+                            // Translators: 1: name of the template.
+                            echo esc_html(wp_sprintf(__('Template "%1s" created.', 'just-archive-templates'), $_POST['just_archive_templates_new_template_name'])); ?>
+                        </p>
+                    </div>
+                <?php
+            } else {
+                $tab = 'add'; // display add-template-form again
+                ?>
+                    <div class="error">
+                        <p>
+                            <?php
+                            // Translators: 1: name of the template.
+                            echo esc_html(wp_sprintf(__('Template "%1s" already exists.', 'just-archive-templates'), $_POST['just_archive_templates_new_template_name'])); ?>
+                        </p>
+                    </div>
+                <?php
+            }
+
+            return $settings;
+        }
+
         public function settings_page()
         {
             $tab = (array_key_exists('tab', $_REQUEST) && $_REQUEST['tab'] == 'add') ? 'add' : 'edit';
@@ -369,120 +499,19 @@ HTML;
 
             // CHANGE DEFAULT action
             if (array_key_exists('change_default', $_POST) && strlen($_POST['choose_template_name']) > 0) {
-                if (!wp_verify_nonce($_REQUEST['_just_archive_templates_nonce'], 'make_default')) {
-                    return;
-                }
-
-                update_option('just_archive_templates_default_template_name', $_POST['choose_template_name']);
-                ?>
-					<div class="updated">
-						<p><?php
-                        // Translators: 1: template name
-                        echo esc_html(wp_sprintf(__('Template "%1s" is now your default. All [ArchiveTemplate ...] shortcodes without a template option will use this to display the archive.', 'just-archive-templates'), $_POST['choose_template_name']));
-                        ?>
-						</p>
-					</div>
-				<?php
+                $this->settings_page_change_default_action();
             }
             // DELETE action
             elseif (array_key_exists('delete', $_POST) && strlen($_POST['delete']) > 0) {
-                if (!wp_verify_nonce($_REQUEST['_just_archive_templates_nonce'], 'edit')) {
-                    return;
-                }
-
-                unset($settings[$current_template]);
-                update_option('just_archive_templates', $settings);
-
-                // if default template is deleted, make another one default
-                if ($current_template == self::get_default_template_name() && count($settings) > 0) {
-                    $first_template_name = array_shift(array_keys($settings));
-                    update_option('just_archive_templates_default_template_name', $first_template_name);
-                }
-
-                ?>
-					<div class="updated">
-						<p>
-							<?php
-                            // Translators: 1: name of the template.
-                            echo esc_html(wp_sprintf(__('Template "%1s" deleted.', 'just-archive-templates'), $current_template)); ?>
-						</p>
-					</div>
-				<?php
+                $settings = $this->settings_page_change_delete_action( $settings, $current_template );
             }
             // EDIT action
             elseif (array_key_exists('action', $_POST) && $_POST['action'] == 'edit') {
-                if (!wp_verify_nonce($_REQUEST['_just_archive_templates_nonce'], 'edit')) {
-                    return;
-                }
-
-                foreach ($_POST['just_archive_templates'] as $key => $value) {
-                    $template_name = $key;
-                    // update name
-                    if ($value['name'] != $template_name) {
-                        $template_name = $value['name'];
-                        // remove old settings enry
-                        unset($settings[$key]);
-                        // update default_template_name setting
-                        update_option('just_archive_templates_default_template_name', $template_name);
-                    }
-
-                    // update all options
-                    $settings[$template_name] = $value;
-                }
-                update_option('just_archive_templates', $settings);
+                $settings = $this->settings_page_change_edit_action( $settings );
             }
             // CREATE action
             elseif (array_key_exists('just_archive_templates_new_template_name', $_POST)) {
-                if (!wp_verify_nonce($_REQUEST['_just_archive_templates_nonce'], 'create')) {
-                    return;
-                }
-
-                if (array_key_exists($_POST['just_archive_templates_new_template_name'], $settings)) {
-                    $success = false;
-                } else {
-                    $settings[$_POST['just_archive_templates_new_template_name']] = [
-                        'name' => $_POST['just_archive_templates_new_template_name'], // FIXME: do I have to sanitize this or does WP take care?
-                        'css' => $this->CSS_DEFAULT,
-                        'default_thumb' => $this->THUMB_DEFAULT,
-                        'template' => $this->TEMPLATE_DEFAULT,
-                        'template_after' => $this->TEMPLATE_AFTER_DEFAULT,
-                        'template_before' => $this->TEMPLATE_BEFORE_DEFAULT,
-                    ];
-
-                    update_option('just_archive_templates', $settings);
-
-                    // if it is the only template setting, that means the default has been deleted
-                    // so we make the newly created one the new default
-                    if (count($settings) === 1) {
-                        update_option('just_archive_templates_default_template_name', $_POST['just_archive_templates_new_template_name']);
-                    }
-
-                    $success = true;
-                }
-
-                if ($success) {
-                    $tab = 'edit'; // display edit-template-form for this template
-                    ?>
-						<div class="updated">
-							<p>
-								<?php
-                                // Translators: 1: name of the template.
-                                echo esc_html(wp_sprintf(__('Template "%1s" created.', 'just-archive-templates'), $_POST['just_archive_templates_new_template_name'])); ?>
-							</p>
-						</div>
-					<?php
-                } else {
-                    $tab = 'add'; // display add-template-form again
-                    ?>
-						<div class="error">
-							<p>
-								<?php
-                                // Translators: 1: name of the template.
-                                echo esc_html(wp_sprintf(__('Template "%1s" already exists.', 'just-archive-templates'), $_POST['just_archive_templates_new_template_name'])); ?>
-							</p>
-						</div>
-					<?php
-                }
+                 $settings = $this->settings_page_change_create_action( $settings );
             }
 
             // disable "edit" tab if there is nothing to show
