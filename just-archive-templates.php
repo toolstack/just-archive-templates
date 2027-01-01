@@ -124,6 +124,7 @@ if (!class_exists('JustArchiveTemplates')) {
             if (filter_input(INPUT_GET, 'page') === 'just_archive_templates_options_handle') {
                 wp_enqueue_script('just-archive-templates-ace', plugins_url('vendor/ace/ace.js', __FILE__));
                 wp_enqueue_script('just-archive-templates-admin', plugins_url('js/just-archive-templates-admin.js', __FILE__));
+                wp_enqueue_style('just-archive-template-theme', plugins_url('css/just-archive-templates-admin.css', __FILE__));
             }
         }
 
@@ -337,78 +338,6 @@ if (!class_exists('JustArchiveTemplates')) {
 				</li>
 			<?php } ?>
 			</ul>
-<style type="text/css">
-.just-archive-templates-pagination {
-	text-align: center;
-}
-.just-archive-templates-pagination-item {
-	display: inline-block;
-}
-
-/* animation generated with http://cssanimate.com/ */
-.just-archive-templates-loading table {
-  animation: fadeOut ease-out 1s;
-  animation-iteration-count: 1;
-  transform-origin: 50% 50%;
-  -webkit-animation: fadeOut ease-out 1s;
-  -webkit-animation-iteration-count: 1;
-  -webkit-transform-origin: 50% 50%;
-  -moz-animation: fadeOut ease-out 1s;
-  -moz-animation-iteration-count: 1;
-  -moz-transform-origin: 50% 50%;
-  -o-animation: fadeOut ease-out 1s;
-  -o-animation-iteration-count: 1;
-  -o-transform-origin: 50% 50%;
-  -ms-animation: fadeOut ease-out 1s;
-  -ms-animation-iteration-count: 1;
-  -ms-transform-origin: 50% 50%;
-}
-
-@keyframes fadeOut{
-  0% {
-    opacity:1;
-  }
-  100% {
-    opacity:0.1;
-  }
-}
-
-@-moz-keyframes fadeOut{
-  0% {
-    opacity:1;
-  }
-  100% {
-    opacity:0.1;
-  }
-}
-
-@-webkit-keyframes fadeOut {
-  0% {
-    opacity:1;
-  }
-  100% {
-    opacity:0.1;
-  }
-}
-
-@-o-keyframes fadeOut {
-  0% {
-    opacity:1;
-  }
-  100% {
-    opacity:0.1;
-  }
-}
-
-@-ms-keyframes fadeOut {
-  0% {
-    opacity:1;
-  }
-  100% {
-    opacity:0.1;
-  }
-}
-</style>
 			<?php
         }
 
@@ -565,12 +494,6 @@ if (!class_exists('JustArchiveTemplates')) {
 
             ?>
 
-			<style type="text/css" media="screen">
-				.inline-pre pre {
-					display: inline !important;
-				}
-			</style>
-
 			<div class="wrap">
 				<div id="icon-options-general" class="icon32"></div>
 				<h2 class="nav-tab-wrapper">
@@ -673,6 +596,8 @@ if (!class_exists('JustArchiveTemplates')) {
                // Translators: 1: name of the template.
                return '<div>' . wp_sprintf(__('Just Archive Templates Error: Unknown template "%1s"', 'just-archive-templates'), esc_attr($template)).'</div>';
             }
+
+            wp_enqueue_style('just-archive-templates-frontend', plugins_url('css/just-archive-templates-frontend.css', __FILE__));
 
             if ($this->pagination) {
                 wp_enqueue_script('just-archive-templates-pagination');
@@ -906,8 +831,7 @@ if (!class_exists('JustArchiveTemplates')) {
 														<?php echo esc_html__('Template to edit', 'just-archive-templates'); ?>
 													</th>
 													<td>
-														<?php // TODO: move style stuff to css block/file?>
-														<select name="choose_template_name" id="choose_template_name" style="width:99%">
+														<select name="choose_template_name" id="choose_template_name">
 															<?php foreach ($all_template_settings as $template_name => $template_settings) { ?>
 																<option value="<?php echo esc_attr($template_name); ?>" <?php echo esc_attr(($template_name == $name) ? 'selected="selected"' : ''); ?>><?php echo esc_html($template_name.(($template_name == $default_template) ? ' '.__('(default)', 'just-archive-templates') : '')); ?></option>
 															<?php } ?>
@@ -943,7 +867,7 @@ if (!class_exists('JustArchiveTemplates')) {
 											<th scope="row">
 												<h4><?php echo esc_html__('Template', 'just-archive-templates'); ?></h4>
 											</th>
-                                            <td style="valign: center;text-align: left;">
+                                            <td>
                                                 <?php if ($name == self::get_default_template_name()) { ?>
                                                     <?php esc_html_e('Default Template', 'just-archive-templates'); ?>
                                                 <?php } else { ?>
@@ -952,7 +876,7 @@ if (!class_exists('JustArchiveTemplates')) {
                                                         <input type="hidden" name="choose_template_name" value="<?php echo esc_attr($name); ?>">
                                                         <input type="hidden" name="tab" value="edit">
                                                         <input type="hidden" name="action" value="change_default">
-                                                        <input type="submit" class="button-secondary" name="change_default" value="<?php esc_html_e('Set to Default', 'just-archive-templates'); ?>" style="position:relative; bottom:3px">
+                                                        <input type="submit" class="button-secondary just-archive-templates-change-default" name="change_default" value="<?php esc_html_e('Set to Default', 'just-archive-templates'); ?>">
 
                                                     </form>
                                                 <?php } ?>
@@ -974,7 +898,7 @@ if (!class_exists('JustArchiveTemplates')) {
 													<?php echo esc_html__('Before', 'just-archive-templates'); ?>
 												</th>
 												<td valign="top">
-													<div id="just_archive_templates_template_before_editor" style="height: 200px"><?php echo htmlentities($settings['template_before']); ?></div>
+													<div id="just_archive_templates_template_before_editor"><?php echo htmlentities($settings['template_before']); ?></div>
 													<textarea name="<?php echo esc_attr($field_name); ?>[template_before]" rows="6" class="large-text" id="just_archive_templates_template_before"><?php echo $settings['template_before']; ?></textarea>
 													<p>
 														<small><?php echo esc_html__('Add HTML to be displayed before the archive loop.', 'just-archive-templates'); ?></small>
@@ -986,7 +910,7 @@ if (!class_exists('JustArchiveTemplates')) {
 													<?php echo esc_html__('Element', 'just-archive-templates'); ?>
 												</th>
 												<td valign="top">
-													<div id="just_archive_templates_template_editor" style="height: 300px"><?php echo htmlentities($settings['template']); ?></div>
+													<div id="just_archive_templates_template_editor"><?php echo htmlentities($settings['template']); ?></div>
 													<textarea name="<?php echo esc_attr($field_name); ?>[template]" rows="10" class="large-text" id="just_archive_templates_template"><?php echo $settings['template']; ?></textarea>
 													<p>
 														<small><?php echo esc_html__('Add HTML for each archive element. Use placeholder tags to display post data.', 'just-archive-templates'); ?></small>
@@ -998,7 +922,7 @@ if (!class_exists('JustArchiveTemplates')) {
 													<?php echo esc_html__('After', 'just-archive-templates'); ?>
 												</th>
 												<td valign="top">
-													<div id="just_archive_templates_template_after_editor" style="height: 200px"><?php echo htmlentities($settings['template_after']); ?></div>
+													<div id="just_archive_templates_template_after_editor"><?php echo htmlentities($settings['template_after']); ?></div>
 													<textarea name="<?php echo esc_attr($field_name); ?>[template_after]" rows="6" class="large-text" id="just_archive_templates_template_after"><?php echo $settings['template_after']; ?></textarea>
 													<p>
 														<small><?php echo esc_html__('Add HTML to be displayed after the archive loop.', 'just-archive-templates'); ?></small>
@@ -1040,8 +964,8 @@ if (!class_exists('JustArchiveTemplates')) {
 									</table>
 
 									<p class="submit">
-										<input type="submit" class="button-primary" value="<?php esc_html_e('Save Changes', 'just-archive-templates'); ?>" style="float:right" />
-										<input type="submit" class="button-secondary" style="color:#BC0B0B; margin-right:20px; float: right" name="delete" value="<?php esc_html_e('delete permanently', 'just-archive-templates'); ?>">
+										<input type="submit" class="button-primary just-archive-templates-save" value="<?php esc_html_e('Save Changes', 'just-archive-templates'); ?>" />
+										<input type="submit" class="button-secondary just-archive-templates-delete" name="delete" value="<?php esc_html_e('Delete Permanently', 'just-archive-templates'); ?>">
 									</p>
 
 									<br class="clear" />

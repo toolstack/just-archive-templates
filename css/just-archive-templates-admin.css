@@ -1,0 +1,12 @@
+.inline-pre pre {
+    display: inline !important;
+}
+
+#choose_template_name {
+    width:99%;
+}
+
+.postbox h3 {
+    background-color: lightskyblue;
+    color: white;
+}
