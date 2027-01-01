@@ -38,46 +38,6 @@ THE SOFTWARE.
  */
 define('JUST_ARCHIVE_TEMPLATES_VERSION', '20');
 
-// constants with default values
-define('JUST_ARCHIVE_TEMPLATES_CSS_DEFAULT', '
-.just_archive_templates_wrapper .permalink {
-	font-weight: bold;
-}
-
-.just_archive_templates_wrapper td {
-	vertical-align: top;
-}
-
-.just_archive_templates_wrapper img {
-	padding: 5px
-}');
-
-define('JUST_ARCHIVE_TEMPLATES_TEMPLATE_DEFAULT', '
-<tr>
-	<td>%POST_THUMBNAIL|50x50%</td>
-	<td>
-		<a href="%PERMALINK%" class="permalink">%TITLE%</a> <br/>
-		<em>%DATE%</em> by <em>%AUTHOR%</em> <br/>
-		Filed as: %CATEGORIES|, %
-	</td>
-</tr>');
-
-define('JUST_ARCHIVE_TEMPLATES_TEMPLATE_BEFORE_DEFAULT', '
-<table>
-	<thead>
-		<tr>
-			<th>Thumb</th>
-			<th>Title</th>
-		</tr>
-	</thead>
-	<tbody>
-');
-define('JUST_ARCHIVE_TEMPLATES_TEMPLATE_AFTER_DEFAULT', '
-	</tbody>
-</table>
-');
-define('JUST_ARCHIVE_TEMPLATES_THUMB_DEFAULT', '');
-
 if (!class_exists('JustArchiveTemplates')) {
     if (function_exists('add_action') && function_exists('register_activation_hook')) {
         add_action('plugins_loaded', ['JustArchiveTemplates', 'get_object']);
@@ -93,6 +53,51 @@ if (!class_exists('JustArchiveTemplates')) {
         private $shortcode_attributes;
         private $pagination;
         private $controls;
+
+        // Constants
+        private static $CSS_DEFAULT = <<<HTML
+.just_archive_templates_wrapper .permalink {
+	font-weight: bold;
+}
+
+.just_archive_templates_wrapper td {
+	vertical-align: top;
+}
+
+.just_archive_templates_wrapper img {
+	padding: 5px
+}
+HTML;
+
+        private static $TEMPLATE_DEFAULT = <<<HTML
+<tr>
+	<td>%POST_THUMBNAIL|50x50%</td>
+	<td>
+		<a href="%PERMALINK%" class="permalink">%TITLE%</a> <br/>
+		<em>%DATE%</em> by <em>%AUTHOR%</em> <br/>
+		Filed as: %CATEGORIES|, %
+	</td>
+</tr>
+HTML;
+
+        private static $TEMPLATE_BEFORE_DEFAULT = <<<HTML
+<table>
+	<thead>
+		<tr>
+			<th>Thumb</th>
+			<th>Title</th>
+		</tr>
+	</thead>
+	<tbody>
+HTML;
+
+        private static $TEMPLATE_AFTER_DEFAULT = <<<HTML
+	</tbody>
+</table>
+HTML;
+
+        private static $THUMB_DEFAULT = '';
+
 
         public function __construct()
         {
@@ -164,11 +169,11 @@ if (!class_exists('JustArchiveTemplates')) {
                 // TODO: refactor model just_archive_templates_settings::new_with_defaults
                 $settings[$default_name] = [
                     'name' => $default_name,
-                    'css' => JUST_ARCHIVE_TEMPLATES_CSS_DEFAULT,
-                    'default_thumb' => JUST_ARCHIVE_TEMPLATES_THUMB_DEFAULT,
-                    'template' => JUST_ARCHIVE_TEMPLATES_TEMPLATE_DEFAULT,
-                    'template_after' => JUST_ARCHIVE_TEMPLATES_TEMPLATE_AFTER_DEFAULT,
-                    'template_before' => JUST_ARCHIVE_TEMPLATES_TEMPLATE_BEFORE_DEFAULT,
+                    'css' => $this->CSS_DEFAULT,
+                    'default_thumb' => $this->THUMB_DEFAULT,
+                    'template' => $this->TEMPLATE_DEFAULT,
+                    'template_after' => $this->TEMPLATE_AFTER_DEFAULT,
+                    'template_before' => $this->TEMPLATE_BEFORE_DEFAULT,
                 ];
                 update_option('just_archive_templates', $settings);
             }
@@ -444,11 +449,11 @@ if (!class_exists('JustArchiveTemplates')) {
                 } else {
                     $settings[$_POST['just_archive_templates_new_template_name']] = [
                         'name' => $_POST['just_archive_templates_new_template_name'], // FIXME: do I have to sanitize this or does WP take care?
-                        'css' => JUST_ARCHIVE_TEMPLATES_CSS_DEFAULT,
-                        'default_thumb' => JUST_ARCHIVE_TEMPLATES_THUMB_DEFAULT,
-                        'template' => JUST_ARCHIVE_TEMPLATES_TEMPLATE_DEFAULT,
-                        'template_after' => JUST_ARCHIVE_TEMPLATES_TEMPLATE_AFTER_DEFAULT,
-                        'template_before' => JUST_ARCHIVE_TEMPLATES_TEMPLATE_BEFORE_DEFAULT,
+                        'css' => $this->CSS_DEFAULT,
+                        'default_thumb' => $this->THUMB_DEFAULT,
+                        'template' => $this->TEMPLATE_DEFAULT,
+                        'template_after' => $this->TEMPLATE_AFTER_DEFAULT,
+                        'template_before' => $this->TEMPLATE_BEFORE_DEFAULT,
                     ];
 
                     update_option('just_archive_templates', $settings);
