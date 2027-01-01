@@ -129,7 +129,7 @@ HTML;
             if (filter_input(INPUT_GET, 'page') === 'just_archive_templates_options_handle') {
                 wp_enqueue_script('just-archive-templates-ace', plugins_url('vendor/ace/ace.js', __FILE__), null, JUST_ARCHIVE_TEMPLATES_VERSION, array('in_footer' => true));
                 wp_enqueue_script('just-archive-templates-admin', plugins_url('js/just-archive-templates-admin.js', __FILE__), null, JUST_ARCHIVE_TEMPLATES_VERSION, array('in_footer' => true));
-                wp_enqueue_style('just-archive-template-theme', plugins_url('css/just-archive-templates-admin.css', __FILE__), null, JUST_ARCHIVE_TEMPLATES_VERSION, array('in_footer' => true));
+                wp_enqueue_style('just-archive-template-theme', plugins_url('css/just-archive-templates-admin.css', __FILE__), null, JUST_ARCHIVE_TEMPLATES_VERSION);
             }
         }
 
@@ -366,13 +366,6 @@ HTML;
             $tab = (array_key_exists('tab', $_REQUEST) && $_REQUEST['tab'] == 'add') ? 'add' : 'edit';
             $current_template = $this->get_current_template_name();
             $settings = $this->get_template_options();
-
-            if (function_exists('get_magic_quotes_gpc') && get_magic_quotes_gpc()) {
-                // strip slashes so HTML won't be escaped
-                $_POST = array_map('stripslashes_deep', $_POST);
-                $_GET = array_map('stripslashes_deep', $_GET);
-                $_REQUEST = array_map('stripslashes_deep', $_REQUEST);
-            }
 
             // CHANGE DEFAULT action
             if (array_key_exists('change_default', $_POST) && strlen($_POST['choose_template_name']) > 0) {
